@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app" id="app">
+        <header class="header">
+            <h1><i class="fas fa-chart-line"></i> Finance Dashboard</h1>
+            <div class="toggle-container">
+                <div class="toggle-group">
+                    <button class="toggle-btn active" data-role="viewer">
+                        <i class="fas fa-eye"></i> Viewer
+                    </button>
+                    <button class="toggle-btn" data-role="admin">
+                        <i class="fas fa-cog"></i> Admin
+                    </button>
+                </div>
+                <button class="dark-toggle" id="darkToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="role-info" id="roleInfo">
+                <strong>👁️ Viewer Mode</strong> - Read-only access to all data
+            </div>
+
+            <div class="filters card" id="filters">
+                <h3><i class="fas fa-filter"></i> Filters</h3>
+                <div class="filter-grid">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select id="typeFilter">
+                            <option value="">All Types</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date From</label>
+                        <input type="date" id="dateFrom">
+                    </div>
+                    <div class="form-group">
+                        <label>Date To</label>
+                        <input type="date" id="dateTo">
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-secondary" id="clearFilters">
+                        <i class="fas fa-times"></i> Clear All
+                    </button>
+                    <button class="btn btn-primary" id="applyFilters">
+                        <i class="fas fa-search"></i> Apply Filters
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="transactions-section">
+                    <div class="table-header">
+                        <h2>Recent Transactions <span id="transactionCount">0</span></h2>
+                        <button class="btn btn-primary add-btn" id="addBtn" style="display: none;">
+                            <i class="fas fa-plus"></i> Add Transaction
+                        </button>
+                    </div>
+                    <div class="table-wrapper" id="tableWrapper">
+                        <div class="empty-state">
+                            <i class="fas fa-receipt empty-icon"></i>
+                            <h3>No transactions found</h3>
+                            <p>Try adjusting your filters or add new transactions (Admin only)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insights-section">
+                    <div class="insights-grid" id="insightsGrid">
+                        <!-- Insights will be populated here -->
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-chart-pie"></i> Spending by Category</h3>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Export Button -->
+        <button class="export-btn" id="exportBtn" title="Export to CSV">
+            <i class="fas fa-download"></i>
+        </button>
+
+        <!-- Transaction Modal -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Add New Transaction</h3>
+                    <button class="close-btn" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="transactionForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="formDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount ($)</label>
+                            <input type="number" id="formAmount" step="0.01" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="formCategory" required>
+                                <option value="">Select category</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Type</label>
+                            <select id="formType">
+                                <option value="expense">Expense</option>
+                                <option value="income">Income</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="formDescription" rows="3" placeholder="Transaction details..." required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/rbac.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/insights.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
